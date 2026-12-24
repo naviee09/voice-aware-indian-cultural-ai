@@ -1,0 +1,135 @@
+[
+  {
+    "id": "festivals_1",
+    "intent": "festivals",
+    "title": "Diwali",
+    "language": "en",
+    "text": "Diwali is widely celebrated as a festival of lights. Families decorate homes, share sweets, light lamps, and meet relatives. Customs vary by region."
+  },
+  {
+    "id": "festivals_2",
+    "intent": "festivals",
+    "title": "Pongal",
+    "language": "en",
+    "text": "Pongal is a harvest festival strongly associated with Tamil Nadu. It includes cooking sweet pongal, thanking nature and cattle, and family gatherings."
+  },
+  {
+    "id": "festivals_3",
+    "intent": "festivals",
+    "title": "Ugadi",
+    "language": "en",
+    "text": "Ugadi marks the traditional New Year in parts of Karnataka, Andhra Pradesh and Telangana. Neem, jaggery and seasonal foods can symbolize the mixed experiences of life."
+  },
+  {
+    "id": "food_1",
+    "intent": "food",
+    "title": "Biryani",
+    "language": "en",
+    "text": "Biryani is a layered rice dish prepared in many regional styles. Hyderabad, Lucknow and Kolkata have distinct traditions."
+  },
+  {
+    "id": "food_2",
+    "intent": "food",
+    "title": "Idli and sambar",
+    "language": "en",
+    "text": "Idli is a steamed fermented rice-lentil cake commonly served with sambar and chutney in South India."
+  },
+  {
+    "id": "food_3",
+    "intent": "food",
+    "title": "Dhokla",
+    "language": "en",
+    "text": "Dhokla is a steamed fermented snack associated strongly with Gujarati cuisine and is often served with chutney."
+  },
+  {
+    "id": "dress_1",
+    "intent": "dress",
+    "title": "Saree",
+    "language": "en",
+    "text": "A saree is a long unstitched garment worn in many Indian communities. Draping styles differ by region and occasion."
+  },
+  {
+    "id": "dress_2",
+    "intent": "dress",
+    "title": "Kurta",
+    "language": "en",
+    "text": "A kurta is a common South Asian tunic. It is worn casually and formally, often with trousers, pyjamas or regional garments."
+  },
+  {
+    "id": "dress_3",
+    "intent": "dress",
+    "title": "Mekhela Chador",
+    "language": "en",
+    "text": "Mekhela Chador is a traditional Assamese women's garment consisting of two main pieces and is used in cultural and ceremonial settings."
+  },
+  {
+    "id": "music_1",
+    "intent": "music",
+    "title": "Carnatic music",
+    "language": "en",
+    "text": "Carnatic music is a major South Indian classical music tradition, emphasizing raga, tala, improvisation and composed repertoire."
+  },
+  {
+    "id": "music_2",
+    "intent": "music",
+    "title": "Hindustani music",
+    "language": "en",
+    "text": "Hindustani classical music developed mainly in North India and emphasizes raga, tala and improvisational performance."
+  },
+  {
+    "id": "dance_1",
+    "intent": "dance",
+    "title": "Kuchipudi",
+    "language": "en",
+    "text": "Kuchipudi is a classical Indian dance tradition associated with Andhra Pradesh and combines dance, music, expression and dramatic storytelling."
+  },
+  {
+    "id": "dance_2",
+    "intent": "dance",
+    "title": "Bharatanatyam",
+    "language": "en",
+    "text": "Bharatanatyam is a classical dance tradition associated with Tamil Nadu and uses rhythmic footwork, hand gestures and expressive storytelling."
+  },
+  {
+    "id": "etiquette_1",
+    "intent": "etiquette",
+    "title": "Namaste",
+    "language": "en",
+    "text": "Namaste is a respectful greeting used in many Indian contexts. The meaning and exact social use vary by community and setting."
+  },
+  {
+    "id": "etiquette_2",
+    "intent": "etiquette",
+    "title": "Temple etiquette",
+    "language": "en",
+    "text": "Temple practices vary, but visitors are generally expected to dress respectfully, follow local instructions, and avoid disrupting rituals."
+  },
+  {
+    "id": "heritage_1",
+    "intent": "heritage",
+    "title": "Hampi",
+    "language": "en",
+    "text": "Hampi in Karnataka is a major archaeological and cultural heritage site associated with the Vijayanagara Empire."
+  },
+  {
+    "id": "heritage_2",
+    "intent": "heritage",
+    "title": "Konark Sun Temple",
+    "language": "en",
+    "text": "The Konark Sun Temple in Odisha is a major monument known for its stone architecture and symbolic chariot design."
+  },
+  {
+    "id": "greetings_1",
+    "intent": "greetings",
+    "title": "Vanakkam",
+    "language": "ta",
+    "text": "Vanakkam is a common Tamil greeting used respectfully in everyday and formal interactions."
+  },
+  {
+    "id": "greetings_2",
+    "intent": "greetings",
+    "title": "Namaskaram",
+    "language": "te",
+    "text": "Namaskaram is a respectful greeting used in Telugu-speaking contexts and in formal or traditional settings."
+  }
+]

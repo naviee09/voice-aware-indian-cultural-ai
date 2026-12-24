@@ -1,0 +1,7 @@
+Reproduced results from src/pipeline.py
+Intent accuracy: 1.0000
+Macro-F1: 1.0000
+Language routing accuracy: 1.0000
+Retrieval Recall@3: 0.9625
+Mean CPU classifier+retriever latency: approximately 2.23 ms/query in the test environment.
+These results are from the bundled controlled benchmark only.

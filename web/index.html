@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Voice-Aware Indian Cultural AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202139;
+      --muted: #6b6d83;
+      --paper: #f7f7fc;
+      --card: #fff;
+      --line: #e7e7f1;
+      --green: #5b52b5;
+      --green-soft: #efedff;
+      --saffron: #788de8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(940px, calc(100% - 40px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.7); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; text-decoration: none; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--green); color: white; }
+    .status { color: var(--muted); font-size: .82rem; }
+    .status::before { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #d3a43a; content: ""; }
+    .status.ready::before { background: #4a9368; }
+    main { padding: 54px 0 70px; }
+    .hero { max-width: 700px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow { color: var(--green); font-size: .77rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 12px 0; font-size: clamp(2.35rem, 6vw, 4.1rem); letter-spacing: -.06em; line-height: 1.05; }
+    .intro { max-width: 590px; margin: 0 auto; color: var(--muted); font-size: 1.02rem; }
+    .assistant { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 14px 40px rgba(34, 49, 39, .06); }
+    .settings { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .settings label { color: var(--muted); font-size: .84rem; font-weight: 650; }
+    select { margin-left: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); }
+    .speech-note { color: var(--muted); font-size: .78rem; text-align: right; }
+    .conversation { display: flex; min-height: 245px; flex-direction: column; gap: 16px; padding: 24px; }
+    .welcome { max-width: 78%; padding: 16px 18px; border-radius: 4px 16px 16px 16px; background: var(--green-soft); }
+    .welcome strong { display: block; margin-bottom: 4px; color: var(--green); }
+    .welcome p { margin: 0; color: #505174; }
+    .message { max-width: 82%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .message.user { align-self: flex-end; border-color: #dedbfa; background: #f5f4ff; }
+    .message.assistant { align-self: flex-start; }
+    .message-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .74rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+    .message p { margin: 0; white-space: pre-wrap; }
+    .source { margin-top: 8px !important; color: var(--muted); font-size: .76rem; }
+    .voice-cues { margin-top: 9px !important; color: var(--green); font-size: .77rem; }
+    .controls { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line); }
+    .controls input { min-width: 0; flex: 1; padding: 12px 14px; border: 1px solid #e0e0ef; border-radius: 10px; outline: none; color: var(--ink); }
+    .controls input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(91, 82, 181, .12); }
+    .primary, .mic, .speak { min-height: 44px; border: 0; border-radius: 10px; font-weight: 700; }
+    .primary { padding: 0 18px; background: var(--green); color: white; }
+    .primary:hover { background: #463c9a; }
+    .mic, .speak { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); background: white; color: var(--ink); }
+    .mic:hover, .speak:hover { background: var(--green-soft); }
+    .mic.listening { border-color: #c9564a; background: #fff1ef; color: #9c3028; }
+    button:disabled { cursor: wait; opacity: .6; }
+    .live-status { min-height: 26px; padding: 0 20px 14px; color: var(--muted); font-size: .82rem; }
+    .live-status.error { color: #a1352d; }
+    .upload-panel { padding: 16px 20px; border-top: 1px solid var(--line); background: #fcfcfa; }
+    .upload-panel label { display: block; margin-bottom: 7px; font-size: .86rem; font-weight: 700; }
+    .upload-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .upload-tools input { min-width: 180px; flex: 1; }
+    .upload-panel audio { display: block; width: 100%; margin-top: 12px; }
+    .upload-status { margin-top: 8px; color: var(--muted); font-size: .79rem; }
+    .examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 18px; }
+    .example { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: .8rem; }
+    .example:hover { border-color: #c7c3ef; background: var(--green-soft); color: var(--green); }
+    .notice { margin-top: 26px; padding: 15px 18px; border-left: 4px solid var(--saffron); border-radius: 8px; background: #f2f4ff; color: #4a507c; font-size: .84rem; }
+    .nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
+    .nav button, .secondary { padding: 9px 13px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; white-space: nowrap; }
+    .nav button:hover, .nav button.active { border-color: var(--line); background: white; color: var(--green); }
+    .page[hidden] { display: none; }
+    .page-heading { margin: 18px 0 24px; }
+    .page-heading h1 { margin: 6px 0; font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -.05em; }
+    .page-heading p { margin: 0; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-card, .panel, .history-item, .compare-card { padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
+    .stat-label { display: block; color: var(--muted); font-size: .82rem; }
+    .stat-value { display: block; margin-top: 7px; font-size: 1.65rem; font-weight: 800; }
+    .panel h2, .panel h3 { margin: 0 0 10px; }
+    .panel p { color: var(--muted); }
+    .panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .primary-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 17px; border-radius: 10px; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+    .history-list { display: grid; gap: 12px; }
+    .history-item { display: flex; justify-content: space-between; gap: 16px; }
+    .history-item p { margin: 5px 0; }
+    .history-meta { color: var(--muted); font-size: .8rem; }
+    .secondary { border-color: var(--line); background: white; }
+    .secondary:hover { background: var(--green-soft); color: var(--green); }
+    .compare { margin-top: 22px; }
+    .compare h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .compare > p { margin: 0 0 14px; color: var(--muted); font-size: .85rem; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .compare-card strong { display: block; }
+    .compare-card p { margin: 6px 0 0; color: var(--muted); font-size: .86rem; }
+    .compare-diff { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: .86rem; }
+    .model-list, .model-results { display: grid; gap: 12px; margin-top: 14px; }
+    .model-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .model-card h3 { margin: 0; font-size: 1rem; }
+    .model-card p { margin: 5px 0 0; color: var(--muted); font-size: .86rem; }
+    .model-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .model-option input { margin-top: 5px; }
+    .model-option span { flex: 1; }
+    .consent-note { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: .82rem; }
+    .consent-note input { margin-top: 5px; }
+    .status-line { display: inline-flex; padding: 5px 9px; border-radius: 999px; background: #f0f1ed; color: var(--muted); font-size: .75rem; font-weight: 700; }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, 940px); }
+      main { padding-top: 38px; }
+      .settings { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .speech-note { text-align: left; }
+      .conversation { min-height: 210px; padding: 16px; }
+      .welcome, .message { max-width: 94%; }
+      .controls { flex-wrap: wrap; padding: 14px; }
+      .controls input { flex-basis: calc(100% - 104px); }
+      .primary { flex: 1; }
+      .live-status { padding: 0 14px 12px; }
+      .upload-panel { padding: 14px; }
+      .stats { grid-template-columns: 1fr; }
+      .panel-grid, .compare-grid { grid-template-columns: 1fr; }
+      .history-item { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">V</span> Voice-Aware Cultural AI</a>
+      <span class="status" id="status">Connecting to assistant…</span>
+    </div>
+  </header>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <button class="active" type="button" data-page-target="dashboard">Dashboard</button>
+    <button type="button" data-page-target="analysis">Voice analysis</button>
+    <button type="button" data-page-target="models">Model lab</button>
+    <button type="button" data-page-target="history">History</button>
+    <button type="button" data-page-target="about">About</button>
+  </nav>
+  <main class="wrap">
+    <section class="page" id="dashboard-page">
+      <div class="page-heading">
+        <div class="eyebrow">Your workspace</div>
+        <h1>Voice Analysis Dashboard</h1>
+        <p>Explore multilingual speech with transparent, dataset-backed cultural answers.</p>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-label">Saved analyses</span><strong class="stat-value" id="total-analyses">0</strong></article>
+        <article class="stat-card"><span class="stat-label">Most frequent topic</span><strong class="stat-value" id="frequent-topic">—</strong></article>
+        <article class="stat-card"><span class="stat-label">Supported languages</span><strong class="stat-value">6</strong><span class="stat-label">English, Hindi, Tamil, Telugu, Kannada, Bengali</span></article>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <h2>Start a voice analysis</h2>
+          <p>Record a question, review the transcript, inspect measured acoustic cues, then hear a localized answer.</p>
+          <button class="primary" type="button" data-open-analysis>Start Voice Analysis</button>
+        </article>
+        <article class="panel">
+          <h2>What this prototype analyzes</h2>
+          <p>Speech pace, average pitch and recording level are measured from the microphone. No emotion, sarcasm or humour model is installed, so those results are explicitly marked unavailable.</p>
+          <span class="status-line" id="emotion-status">Emotion model unavailable</span>
+        </article>
+      </div>
+      <section class="panel" style="margin-top:14px">
+        <h2>Recent analyses</h2>
+        <div class="history-list" id="dashboard-recent"><p class="history-meta">No saved analyses yet.</p></div>
+      </section>
+    </section>
+
+    <section class="page" id="analysis-page" hidden>
+    <section class="hero">
+      <div class="eyebrow">Speak · Understand · Listen</div>
+      <h1>Ask about Indian culture, by voice.</h1>
+      <p class="intro">Tap the microphone and ask a question. If browser speech recognition is offline, the app records locally and uses Whisper instead. Your transcript is matched with cultural context, and your browser can speak the answer back.</p>
+    </section>
+
+    <section class="assistant" aria-label="Voice assistant">
+      <div class="settings">
+        <label for="language">Speech language
+          <select id="language">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="te-IN">Telugu</option>
+            <option value="kn-IN">Kannada</option>
+            <option value="bn-IN">Bengali</option>
+          </select>
+        </label>
+        <span class="speech-note">Choose the language you will speak. The answer is translated from the local curated dataset.</span>
+      </div>
+      <div class="upload-panel">
+        <label class="consent-note"><input id="use-llm" type="checkbox"><span>Use an enabled LLM for a grounded response instead of only the local curated answer.</span></label>
+        <div class="upload-tools" style="margin-top:10px">
+          <label for="provider-select">Provider</label>
+          <select id="provider-select"><option value="">Use configured preference / fallback</option></select>
+        </div>
+        <label class="consent-note" style="margin-top:10px"><input id="llm-consent" type="checkbox"><span>Allow this transcript and the retrieved cultural passages to be sent to the selected, enabled provider. No audio is sent.</span></label>
+      </div>
+      <div class="conversation" id="conversation" aria-live="polite">
+        <div class="welcome">
+          <strong>Namaste! I'm your cultural assistant.</strong>
+          <p>Speak naturally in English, Hindi, Tamil, Telugu, Kannada or Bengali. I’ll show the transcript, look up a cultural answer, and read it aloud in your selected language.</p>
+        </div>
+      </div>
+      <form class="controls" id="ask-form">
+        <button class="mic" id="mic" type="button" aria-label="Start voice input" title="Start voice input">🎙 <span>Speak</span></button>
+        <input id="question" type="text" maxlength="200" autocomplete="off" placeholder="Speak or type your question…" aria-label="Your question">
+        <button class="primary" id="send" type="submit">Ask</button>
+      </form>
+      <div class="upload-panel">
+        <label for="audio-file">Or inspect a local audio file</label>
+        <div class="upload-tools">
+          <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.webm,.ogg,.m4a,.flac">
+          <button class="secondary" id="measure-audio" type="button" disabled>Measure audio</button>
+          <button class="secondary" id="transcribe-audio" type="button" disabled>Transcribe with local Whisper</button>
+        </div>
+        <audio id="audio-preview" controls hidden></audio>
+        <div class="upload-status" id="upload-status">Audio measurement runs in the browser. Audio is sent only to this local server if you explicitly select local Whisper transcription; it is not sent to an LLM provider or saved.</div>
+      </div>
+      <div class="live-status" id="live-status" role="status">Ready when you are.</div>
+    </section>
+    <section class="compare">
+      <h2>Same Words, Different Feelings</h2>
+      <p>Record the same words twice. Compare measured acoustic cues; this prototype does not infer emotion or sarcasm.</p>
+      <div id="comparison" class="compare-grid">
+        <article class="compare-card"><strong>Recording A</strong><p>Make a voice recording to see its measured cues.</p></article>
+        <article class="compare-card"><strong>Recording B</strong><p>Make a second voice recording to compare.</p></article>
+      </div>
+      <div id="comparison-diff"></div>
+    </section>
+    <div class="examples" aria-label="Example questions">
+      <button class="example" type="button" data-question="What is Diwali?">What is Diwali?</button>
+      <button class="example" type="button" data-question="Tell me about Ugadi">Tell me about Ugadi</button>
+      <button class="example" type="button" data-question="What is Kuchipudi?">What is Kuchipudi?</button>
+      <button class="example" type="button" data-question="How do people greet in Telugu?">Telugu greetings</button>
+    </div>
+    <aside class="notice">Translations are curated locally for the 19 bundled entries; no question text is sent to a translation provider. Voice cues estimate speaking pace, pitch and recording level on this device only. These acoustic cues cannot reliably determine emotion, identity or intent. Browser speech recognition and speech voices vary by browser and operating system.</aside>
+    </section>
+
+    <section class="page" id="history-page" hidden>
+      <div class="page-heading"><div class="eyebrow">Private local records</div><h1>Analysis History</h1><p>Saved transcripts and answer metadata are stored in the local SQLite database. Audio recordings are not stored.</p></div>
+      <div class="history-list" id="history-list"><p class="history-meta">Loading history…</p></div>
+    </section>
+
+    <section class="page" id="models-page" hidden>
+      <div class="page-heading"><div class="eyebrow">Task-routed integrations</div><h1>Model lab</h1><p>Provider keys remain on this computer. Only models you explicitly select are contacted; unavailable providers never receive a request.</p></div>
+      <article class="panel">
+        <h2>Provider configuration</h2>
+        <p>Set provider keys and enable flags in the project .env file, then restart the backend. A configured status means settings are present; a provider is only marked successful after it actually returns an answer.</p>
+        <div class="model-list" id="provider-list"><p class="history-meta">Loading provider settings…</p></div>
+      </article>
+      <article class="panel" style="margin-top:14px">
+        <h2>Compare selected models</h2>
+        <p>Comparison sends the same text and retrieved local passages to each checked, enabled provider. The first successful selected model receives one additional synthesis request. Calls may incur provider charges.</p>
+        <label for="compare-question">Text to compare</label>
+        <div class="upload-tools"><input id="compare-question" type="text" maxlength="200" placeholder="For example: What does బాగుంది mean in context?"><select id="compare-language" aria-label="Comparison response language"></select></div>
+        <div class="model-list" id="compare-provider-list"></div>
+        <label class="consent-note" style="margin-top:14px"><input id="compare-consent" type="checkbox"><span>I consent to sending this text and retrieved cultural passages to the checked, enabled providers and to one synthesis call on the first successful provider.</span></label>
+        <button class="primary" id="compare-button" type="button" style="margin-top:12px">Compare models</button>
+        <p class="history-meta" id="compare-status" role="status"></p>
+        <div class="model-results" id="compare-results"></div>
+      </article>
+      <article class="panel" style="margin-top:14px">
+        <h2>Speech and NLP model status</h2>
+        <p>Package presence is not the same as a working inference pipeline. Local Whisper and vector RAG are optional and disabled by default; emotion analysis and transformer classifiers are not implemented.</p>
+        <div class="model-list" id="local-model-list"></div>
+      </article>
+      <aside class="notice">The cultural retrieval index is local BM25 keyword retrieval over the curated cultural knowledge and phrase notes. It is not a sentence-transformer embedding model or FAISS/Chroma vector database. Emotion, sarcasm, humour, and translation quality are not scored because no validated classifiers or translation models are wired in.</aside>
+    </section>
+
+    <section class="page" id="about-page" hidden>
+      <div class="page-heading"><div class="eyebrow">Project transparency</div><h1>About this prototype</h1></div>
+      <div class="panel-grid">
+        <article class="panel"><h2>Working now</h2><p>Browser speech recognition; six selectable speech/response languages; curated translations; local BM25 cultural retrieval; SQLite history; and optional, consent-gated API adapters for GPT, Gemini, Claude, Mistral and Ollama-hosted Llama. Provider calls are disabled until configured.</p></article>
+        <article class="panel"><h2>Optional or not wired</h2><p>Faster Whisper and Sentence Transformers with FAISS are real optional local pipelines, disabled by default. wav2vec2, HuBERT, BERT, IndicBERT, XLM-R, emotion, sarcasm and humour models are not wired. No provider output is shown unless a real request succeeds. Browser speech services vary by browser and may require internet access.</p></article>
+      </div>
+      <aside class="notice">Voice cues are acoustic measurements, not psychological assessment. Saved history contains transcripts and analysis metadata on this computer; clear individual entries from History.</aside>
+    </section>
+  </main>
+  <footer><div class="wrap">Voice input → transcript → cultural knowledge lookup → spoken answer</div></footer>
+
+  <script>
+    const form = document.querySelector("#ask-form");
+    const questionInput = document.querySelector("#question");
+    const languageSelect = document.querySelector("#language");
+    const conversation = document.querySelector("#conversation");
+    const liveStatus = document.querySelector("#live-status");
+    const status = document.querySelector("#status");
+    const micButton = document.querySelector("#mic");
+    const sendButton = document.querySelector("#send");
+    const historyList = document.querySelector("#history-list");
+    const dashboardRecent = document.querySelector("#dashboard-recent");
+    const audioFileInput = document.querySelector("#audio-file");
+    const measureAudioButton = document.querySelector("#measure-audio");
+    const transcribeAudioButton = document.querySelector("#transcribe-audio");
+    const audioPreview = document.querySelector("#audio-preview");
+    const uploadStatus = document.querySelector("#upload-status");
+    const useLlmCheckbox = document.querySelector("#use-llm");
+    const llmConsentCheckbox = document.querySelector("#llm-consent");
+    const providerSelect = document.querySelector("#provider-select");
+    const compareButton = document.querySelector("#compare-button");
+    const compareStatus = document.querySelector("#compare-status");
+    const compareResults = document.querySelector("#compare-results");
+    const voiceSamples = [];
+    let activeModelStatus = null;
+    let localWhisperAvailable = false;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let listening = false;
+    let audioStream = null;
+    let audioContext = null;
+    let analyser = null;
+    let toneFrame = 0;
+    let captureStartedAt = 0;
+    let lastToneSampleAt = 0;
+    let pitchReadings = [];
+    let rmsReadings = [];
+    let mediaRecorder = null;
+    let mediaChunks = [];
+    let localWhisperRecording = false;
+    let latestRecordingUrl = "";
+    let pendingAudioMetrics = null;
+    let pendingAudioFilename = "";
+    let pendingAudioUrl = "";
+    let previewObjectUrl = "";
+
+    const languageNames = {
+      "en-IN": "English", "hi-IN": "Hindi", "ta-IN": "Tamil",
+      "te-IN": "Telugu", "kn-IN": "Kannada", "bn-IN": "Bengali"
+    };
+
+    function detectScriptLanguage(text) {
+      const ranges = {
+        "hi-IN": [0x0900, 0x097f],
+        "bn-IN": [0x0980, 0x09ff],
+        "ta-IN": [0x0b80, 0x0bff],
+        "te-IN": [0x0c00, 0x0c7f],
+        "kn-IN": [0x0c80, 0x0cff]
+      };
+      const counts = Object.fromEntries(Object.keys(ranges).map(language => [language, 0]));
+      for (const character of text) {
+        const code = character.codePointAt(0);
+        for (const [language, [start, end]] of Object.entries(ranges)) {
+          if (code >= start && code <= end) counts[language] += 1;
+        }
+      }
+      const detected = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      return detected && detected[1] > 0 ? detected[0] : "";
+    }
+
+    function estimatePitch(samples, sampleRate) {
+      let energy = 0;
+      for (let index = 0; index < samples.length; index += 2) energy += samples[index] ** 2;
+      const rms = Math.sqrt(energy / (samples.length / 2));
+      if (rms < 0.012) return null;
+
+      const decimation = 2;
+      const effectiveRate = sampleRate / decimation;
+      const minLag = Math.floor(effectiveRate / 350);
+      const maxLag = Math.floor(effectiveRate / 75);
+      let bestLag = 0;
+      let bestCorrelation = 0;
+      for (let lag = minLag; lag <= maxLag; lag += 1) {
+        let correlation = 0;
+        for (let index = 0; index < samples.length / decimation - lag; index += 4) {
+          const current = samples[index * decimation];
+          const delayed = samples[(index + lag) * decimation];
+          correlation += current * delayed;
+        }
+        if (correlation > bestCorrelation) {
+          bestCorrelation = correlation;
+          bestLag = lag;
+        }
+      }
+      return bestLag ? effectiveRate / bestLag : null;
+    }
+
+    async function startToneMonitor() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!navigator.mediaDevices?.getUserMedia || !AudioContextClass) {
+        throw new Error("On-device voice cue analysis is unavailable in this browser.");
+      }
+      audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioContext = new AudioContextClass();
+      await audioContext.resume();
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 4096;
+      audioContext.createMediaStreamSource(audioStream).connect(analyser);
+      latestRecordingUrl = "";
+      mediaChunks = [];
+      if (window.MediaRecorder) {
+        const preferredType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]
+          .find(type => MediaRecorder.isTypeSupported(type));
+        mediaRecorder = new MediaRecorder(audioStream, preferredType ? { mimeType: preferredType } : undefined);
+        mediaRecorder.addEventListener("dataavailable", event => {
+          if (event.data.size) mediaChunks.push(event.data);
+        });
+        mediaRecorder.start(250);
+      }
+      captureStartedAt = performance.now();
+      lastToneSampleAt = 0;
+      pitchReadings = [];
+      rmsReadings = [];
+      const samples = new Float32Array(analyser.fftSize);
+
+      function sampleTone(now) {
+        if (!analyser) return;
+        toneFrame = requestAnimationFrame(sampleTone);
+        if (now - lastToneSampleAt < 220) return;
+        lastToneSampleAt = now;
+        analyser.getFloatTimeDomainData(samples);
+        let energy = 0;
+        for (const sample of samples) energy += sample * sample;
+        rmsReadings.push(Math.sqrt(energy / samples.length));
+        const pitch = estimatePitch(samples, audioContext.sampleRate);
+        if (pitch && pitch < 350) pitchReadings.push(pitch);
+      }
+      toneFrame = requestAnimationFrame(sampleTone);
+    }
+
+    async function stopToneMonitor(transcript = "", retainAudio = false) {
+      if (toneFrame) cancelAnimationFrame(toneFrame);
+      toneFrame = 0;
+      const elapsedSeconds = captureStartedAt ? (performance.now() - captureStartedAt) / 1000 : 0;
+      const words = transcript.trim().split(/\s+/).filter(Boolean).length;
+      const pace = elapsedSeconds > 0 ? Math.round(words / elapsedSeconds * 60) : 0;
+      const averageRms = rmsReadings.length
+        ? rmsReadings.reduce((sum, value) => sum + value, 0) / rmsReadings.length
+        : 0;
+      const averagePitch = pitchReadings.length
+        ? Math.round(pitchReadings.reduce((sum, value) => sum + value, 0) / pitchReadings.length)
+        : 0;
+      const rmsDbfs = averageRms > 0 ? 20 * Math.log10(averageRms) : -200;
+
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        await new Promise(resolve => {
+          mediaRecorder.addEventListener("stop", resolve, { once: true });
+          mediaRecorder.stop();
+        });
+      }
+      const recording = mediaChunks.length
+        ? new Blob(mediaChunks, { type: mediaRecorder?.mimeType || "audio/webm" })
+        : null;
+      if (recording && (transcript || retainAudio)) {
+        latestRecordingUrl = URL.createObjectURL(recording);
+      }
+      const mimeType = mediaRecorder?.mimeType || recording?.type || "audio/webm";
+      mediaRecorder = null;
+      mediaChunks = [];
+      if (audioStream) audioStream.getTracks().forEach(track => track.stop());
+      audioStream = null;
+      if (audioContext) audioContext.close();
+      audioContext = null;
+      analyser = null;
+      captureStartedAt = 0;
+      if (!transcript || !rmsReadings.length) {
+        return retainAudio ? { recording, metrics: null, mimeType } : null;
+      }
+      const metrics = {
+        duration_s: Number(elapsedSeconds.toFixed(2)),
+        pace_words_per_minute: pace,
+        average_pitch_hz: averagePitch || null,
+        rms_dbfs: Number(rmsDbfs.toFixed(2))
+      };
+      return retainAudio ? { recording, metrics, mimeType } : metrics;
+    }
+
+    audioFileInput.addEventListener("change", () => {
+      pendingAudioMetrics = null;
+      pendingAudioFilename = "";
+      measureAudioButton.disabled = !audioFileInput.files?.length;
+      transcribeAudioButton.disabled = !localWhisperAvailable || !audioFileInput.files?.length;
+      audioPreview.hidden = true;
+      audioPreview.removeAttribute("src");
+      if (previewObjectUrl && !voiceSamples.some(sample => sample.audioURL === previewObjectUrl)) {
+        URL.revokeObjectURL(previewObjectUrl);
+      }
+      previewObjectUrl = "";
+      pendingAudioUrl = "";
+      const file = audioFileInput.files?.[0];
+      if (!file) {
+        uploadStatus.textContent = "Audio measurement runs in the browser. Audio is sent only to this local server if you explicitly select local Whisper transcription; it is not sent to an LLM provider or saved.";
+        return;
+      }
+      const supportedExtension = /\.(wav|mp3|webm|ogg|m4a|mp4)$/i.test(file.name);
+      if ((!file.type.startsWith("audio/") && !supportedExtension) || file.size > 20 * 1024 * 1024) {
+        audioFileInput.value = "";
+        measureAudioButton.disabled = true;
+        transcribeAudioButton.disabled = true;
+        uploadStatus.textContent = "Choose a supported audio file smaller than 20 MB.";
+        return;
+      }
+      previewObjectUrl = URL.createObjectURL(file);
+      audioPreview.src = previewObjectUrl;
+      audioPreview.hidden = false;
+      uploadStatus.textContent = `${file.name} selected · ${(file.size / (1024 * 1024)).toFixed(1)} MB. Select “Measure audio” to analyze its acoustic features locally.`;
+    });
+
+    async function requestWhisperTranscription(audio, extension, locale) {
+      const response = await fetch(`/api/transcribe?language=${encodeURIComponent(locale)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": audio.type || "application/octet-stream",
+          "X-Audio-Extension": extension
+        },
+        body: audio
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Local Whisper transcription failed.");
+      return data;
+    }
+
+    transcribeAudioButton.addEventListener("click", async () => {
+      const file = audioFileInput.files?.[0];
+      if (!file || !localWhisperAvailable) {
+        uploadStatus.textContent = "Select an audio file and enable a configured local Whisper model first.";
+        return;
+      }
+      transcribeAudioButton.disabled = true;
+      uploadStatus.textContent = "Transcribing audio with local Whisper…";
+      try {
+        const extension = file.name.match(/\.[^.]+$/)?.[0] || "";
+        const data = await requestWhisperTranscription(file, extension, languageSelect.value);
+        questionInput.value = data.transcript;
+        questionInput.focus();
+        uploadStatus.textContent = `${data.model} transcribed locally · detected ${data.language} (${Math.round(data.language_probability * 100)}% model confidence). Review or edit the transcript, then ask. Audio was deleted after processing.`;
+      } catch (error) {
+        uploadStatus.textContent = error.message || "Local Whisper transcription failed.";
+      } finally {
+        transcribeAudioButton.disabled = !localWhisperAvailable;
+      }
+    });
+
+    measureAudioButton.addEventListener("click", async () => {
+      const file = audioFileInput.files?.[0];
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!file || !AudioContextClass) {
+        uploadStatus.textContent = "Audio decoding is not supported in this browser.";
+        return;
+      }
+      measureAudioButton.disabled = true;
+      uploadStatus.textContent = "Decoding and measuring audio locally…";
+      let context;
+      try {
+        context = new AudioContextClass();
+        const buffer = await file.arrayBuffer();
+        const decoded = await context.decodeAudioData(buffer.slice(0));
+        if (decoded.duration > 600) throw new Error("Audio must be 10 minutes or shorter.");
+        const samples = decoded.getChannelData(0);
+        const stride = Math.max(1, Math.floor(samples.length / 500000));
+        let energy = 0;
+        let count = 0;
+        for (let index = 0; index < samples.length; index += stride) {
+          energy += samples[index] * samples[index];
+          count += 1;
+        }
+        const rms = Math.sqrt(energy / Math.max(count, 1));
+        const pitchWindow = 4096;
+        const step = Math.max(pitchWindow, Math.floor(decoded.sampleRate * 0.3));
+        const pitches = [];
+        for (let offset = 0; offset + pitchWindow <= samples.length; offset += step) {
+          const pitch = estimatePitch(samples.subarray(offset, offset + pitchWindow), decoded.sampleRate);
+          if (pitch && pitch < 600) pitches.push(pitch);
+        }
+        const pitchAverage = pitches.length
+          ? Math.round(pitches.reduce((sum, pitch) => sum + pitch, 0) / pitches.length)
+          : null;
+        pendingAudioMetrics = {
+          duration_s: Number(decoded.duration.toFixed(2)),
+          pace_words_per_minute: 0,
+          average_pitch_hz: pitchAverage,
+          rms_dbfs: Number((rms > 0 ? 20 * Math.log10(rms) : -200).toFixed(2))
+        };
+        pendingAudioFilename = file.name;
+        pendingAudioUrl = previewObjectUrl;
+        uploadStatus.textContent = `${file.name} · ${decoded.duration.toFixed(1)} s · ${pitchAverage ? `average pitch ${pitchAverage} Hz` : "pitch unavailable"} · ${pendingAudioMetrics.rms_dbfs} dBFS. Enter its transcript above to save this analysis.`;
+      } catch (error) {
+        pendingAudioMetrics = null;
+        pendingAudioFilename = "";
+        uploadStatus.textContent = error.message || "Could not decode this audio format in your browser.";
+      } finally {
+        if (context) await context.close();
+        measureAudioButton.disabled = false;
+      }
+    });
+
+    function setStatus(message, isError = false) {
+      liveStatus.textContent = message;
+      liveStatus.classList.toggle("error", isError);
+    }
+
+    function renderModelStatus(data) {
+      activeModelStatus = data;
+      const providers = data.providers || [];
+      const providerList = document.querySelector("#provider-list");
+      const compareProviderList = document.querySelector("#compare-provider-list");
+      const localModelList = document.querySelector("#local-model-list");
+      localWhisperAvailable = data.local_models?.whisper?.status === "configured";
+      transcribeAudioButton.disabled = !localWhisperAvailable || !audioFileInput.files?.length;
+      providerList.replaceChildren();
+      compareProviderList.replaceChildren();
+      providerSelect.replaceChildren(new Option("Use configured preference / fallback", ""));
+      const routingCard = document.createElement("article");
+      routingCard.className = "model-card";
+      const routingHeading = document.createElement("h3");
+      routingHeading.textContent = "Task routing";
+      const routingDetail = document.createElement("p");
+      const preferred = data.preferred_provider || "first configured provider";
+      const fallbacks = data.fallback_providers?.length
+        ? data.fallback_providers.join(" → ")
+        : "none configured";
+      routingDetail.textContent = `Preferred: ${preferred}. Fallback sequence: ${fallbacks}.`;
+      routingCard.append(routingHeading, routingDetail);
+      providerList.append(routingCard);
+      for (const provider of providers) {
+        const card = document.createElement("article");
+        card.className = "model-card";
+        const heading = document.createElement("h3");
+        heading.textContent = `${provider.name} · ${provider.model}`;
+        const detail = document.createElement("p");
+        if (provider.available) {
+          detail.textContent = "Enabled and credentials configured. Connection and model validity are checked only when you call this provider.";
+          const option = new Option(`${provider.name} (${provider.model})`, provider.id);
+          providerSelect.add(option);
+        } else if (provider.status === "credentials_missing") {
+          detail.textContent = `Enabled, but API key is missing: ${provider.credential_variable}.`;
+        } else if (provider.status === "disabled") {
+          detail.textContent = `Disabled. Set ${provider.enable_variable}=true and configure credentials if required.`;
+        } else {
+          detail.textContent = "Provider model is not configured.";
+        }
+        card.append(heading, detail);
+        providerList.append(card);
+
+        const label = document.createElement("label");
+        label.className = "model-option";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "compare-provider";
+        checkbox.value = provider.id;
+        checkbox.disabled = !provider.available;
+        const optionText = document.createElement("span");
+        optionText.textContent = `${provider.name} (${provider.model}) · ${provider.available ? "ready to try" : provider.status.replaceAll("_", " ")}`;
+        label.append(checkbox, optionText);
+        compareProviderList.append(label);
+      }
+      if (!providers.some(provider => provider.available)) {
+        const note = document.createElement("p");
+        note.className = "history-meta";
+        note.textContent = "No provider is enabled with credentials. Local curated answers and retrieval remain available.";
+        compareProviderList.append(note);
+      }
+
+      localModelList.replaceChildren();
+      const retrieval = data.retrieval || {};
+      const ragCard = document.createElement("article");
+      ragCard.className = "model-card";
+      const ragHeading = document.createElement("h3");
+      ragHeading.textContent = `${retrieval.name || "Cultural retrieval"} · ${retrieval.status || "unknown"}`;
+      const ragDetail = document.createElement("p");
+      ragDetail.textContent = retrieval.embeddings === "active"
+        ? `${retrieval.documents || 0} curated documents; multilingual sentence embeddings with FAISS exact-cosine search.`
+        : retrieval.status === "active"
+          ? `${retrieval.documents || 0} curated documents; local BM25 lexical ranking. Sentence embeddings and vector databases are not configured.`
+          : `Vector retrieval was requested but is not ready (${retrieval.status}). The API reports this configuration error rather than silently using BM25.`;
+      ragCard.append(ragHeading, ragDetail);
+      localModelList.append(ragCard);
+      for (const [key, model] of Object.entries(data.local_models || {})) {
+        const card = document.createElement("article");
+        card.className = "model-card";
+        const heading = document.createElement("h3");
+        heading.textContent = model.name;
+        const detail = document.createElement("p");
+        if (model.status === "configured") {
+          detail.textContent = key === "whisper"
+            ? `Enabled; ${model.model} loads on the first local transcription request.`
+            : `Enabled; multilingual vector retrieval uses ${retrieval.name} and loads on the first query.`;
+        } else if (model.status === "package_detected_not_wired") {
+          detail.textContent = "Package detected, but this application does not run an inference pipeline for it.";
+        } else if (model.status === "disabled" && model.installed) {
+          detail.textContent = key === "whisper"
+            ? "Package installed, but local transcription is disabled."
+            : "Package installed, but vector retrieval is disabled.";
+        } else if (model.status === "dependencies_missing") {
+          detail.textContent = "Enabled, but required local model packages are missing.";
+        } else if (model.status === "package_missing") {
+          detail.textContent = "Enabled, but the Faster Whisper package is not installed.";
+        } else if (model.status === "model_missing") {
+          detail.textContent = "Enabled but no model ID is configured.";
+        } else {
+          detail.textContent = "Not installed; no local inference pipeline is active.";
+        }
+        card.append(heading, detail);
+        localModelList.append(card);
+      }
+    }
+
+    function addMessage(role, text, source = "", sourceLabel = "From cultural dataset:") {
+      const message = document.createElement("article");
+      message.className = `message ${role}`;
+      const label = document.createElement("span");
+      label.className = "message-label";
+      label.textContent = role === "user" ? "You · transcript" : "Assistant";
+      const content = document.createElement("p");
+      content.textContent = text;
+      message.append(label, content);
+      if (source) {
+        const attribution = document.createElement("p");
+        attribution.className = "source";
+        attribution.textContent = `${sourceLabel} ${source}`;
+        message.append(attribution);
+      }
+      conversation.append(message);
+      message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return message;
+    }
+
+    function speak(text, locale = languageSelect.value) {
+      if (!("speechSynthesis" in window)) {
+        setStatus("Text-to-speech is not available in this browser.", true);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = locale;
+      const matchingVoice = window.speechSynthesis.getVoices()
+        .find(voice => voice.lang.toLowerCase().startsWith(locale.slice(0, 2).toLowerCase()));
+      if (matchingVoice) utterance.voice = matchingVoice;
+      const localizedVoiceMissing = !matchingVoice && locale !== "en-IN";
+      utterance.onstart = () => setStatus(
+        localizedVoiceMissing
+          ? `No installed ${languageNames[locale]} voice was found; speaking with the browser's default voice.`
+          : "Speaking the answer…"
+      );
+      utterance.onend = () => setStatus("Answer spoken. You can ask another question.");
+      utterance.onerror = event => setStatus(`Speech playback failed: ${event.error}. You can still read the answer.`, true);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function formatVoiceMetrics(metrics) {
+      if (!metrics) return "";
+      const pitch = metrics.average_pitch_hz
+        ? `average pitch ${metrics.average_pitch_hz} Hz`
+        : "pitch unavailable";
+      return `Measured locally: ${metrics.pace_words_per_minute} words/min · ${pitch} · recording level ${metrics.rms_dbfs} dBFS. These are not emotion scores.`;
+    }
+
+    function renderComparison() {
+      const comparison = document.querySelector("#comparison");
+      const difference = document.querySelector("#comparison-diff");
+      comparison.replaceChildren();
+      const samples = voiceSamples.slice(-2);
+      for (let index = 0; index < 2; index += 1) {
+        const sample = samples[index];
+        const card = document.createElement("article");
+        card.className = "compare-card";
+        const heading = document.createElement("strong");
+        heading.textContent = `Recording ${index === 0 ? "A" : "B"}`;
+        card.append(heading);
+        const text = document.createElement("p");
+        if (sample) {
+          const pitch = sample.metrics.average_pitch_hz
+            ? `${sample.metrics.average_pitch_hz} Hz`
+            : "not available";
+          text.textContent = `Transcript: “${sample.transcript}” · ${sample.metrics.pace_words_per_minute} words/min · ${pitch} pitch · ${sample.metrics.rms_dbfs} dBFS`;
+          if (sample.audioURL) {
+            const audio = document.createElement("audio");
+            audio.controls = true;
+            audio.src = sample.audioURL;
+            audio.setAttribute("aria-label", `Play recording ${index === 0 ? "A" : "B"}`);
+            card.append(audio);
+          }
+        } else {
+          text.textContent = "Record a voice question to compare its measured cues.";
+        }
+        card.append(text);
+        comparison.append(card);
+      }
+      difference.replaceChildren();
+      if (samples.length < 2) return;
+      const first = samples[0];
+      const second = samples[1];
+      const transcriptMatch = first.transcript.trim().toLocaleLowerCase() === second.transcript.trim().toLocaleLowerCase();
+      const paceDifference = second.metrics.pace_words_per_minute - first.metrics.pace_words_per_minute;
+      const levelDifference = second.metrics.rms_dbfs - first.metrics.rms_dbfs;
+      const summary = document.createElement("div");
+      summary.className = "compare-diff";
+      summary.textContent = `${transcriptMatch ? "The transcripts match." : "The transcripts differ."} Recording B versus A: ${paceDifference >= 0 ? "+" : ""}${paceDifference} words/min and ${levelDifference >= 0 ? "+" : ""}${levelDifference.toFixed(1)} dBFS. Acoustic differences do not establish emotion or sarcasm.`;
+      difference.append(summary);
+    }
+
+    async function ask(question, voiceMetrics = null) {
+      const prompt = question.trim();
+      if (!prompt) {
+        setStatus("Speak or type a question first.", true);
+        questionInput.focus();
+        return;
+      }
+      if (prompt.length > 200) {
+        setStatus("Please keep your question under 200 characters.", true);
+        return;
+      }
+
+      const submittedMetrics = voiceMetrics || pendingAudioMetrics;
+      const audioFilename = voiceMetrics ? "" : pendingAudioFilename;
+      if (submittedMetrics?.duration_s > 0) {
+        submittedMetrics.pace_words_per_minute = Math.round(
+          prompt.trim().split(/\s+/).filter(Boolean).length / submittedMetrics.duration_s * 60
+        );
+      }
+      questionInput.value = prompt;
+      const userMessage = addMessage("user", prompt);
+      questionInput.value = "";
+      sendButton.disabled = true;
+      const useLlm = useLlmCheckbox.checked;
+      setStatus(useLlm ? "Retrieving cultural context and contacting the selected model…" : "Looking for an answer in the cultural dataset…");
+      try {
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: prompt,
+            language: languageSelect.value,
+            voice_metrics: submittedMetrics,
+            audio_filename: audioFilename || null,
+            use_llm: useLlm,
+            provider: providerSelect.value || null,
+            allow_external: useLlm && llmConsentCheckbox.checked
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "The assistant could not answer.");
+        const answerLanguage = data.language;
+        const aiSucceeded = data.ai?.status === "success";
+        const answerMessage = addMessage(
+          "assistant",
+          data.answer,
+          data.source || "",
+          aiSucceeded ? `Generated by ${data.ai.provider} (${data.ai.model}); retrieved sources:` : "From cultural dataset:"
+        );
+        if (useLlm) {
+          const modelNotice = document.createElement("p");
+          modelNotice.className = "source";
+          if (aiSucceeded) {
+            modelNotice.textContent = `${data.ai.provider} processed this request in ${data.ai.latency_ms} ms.`;
+          } else {
+            const failed = (data.ai?.attempts || [])
+              .filter(attempt => attempt.status !== "success")
+              .map(attempt => `${attempt.name || attempt.provider}: ${attempt.error || attempt.status}`);
+            modelNotice.textContent = failed.length
+              ? `LLM failed; showing the local result. ${failed.join(" · ")}`
+              : "No configured model was called; showing the local curated result.";
+          }
+          answerMessage.append(modelNotice);
+        }
+        const voiceSummary = formatVoiceMetrics(data.voice_metrics);
+        if (voiceSummary) {
+          const cueNote = document.createElement("p");
+          cueNote.className = "voice-cues";
+          cueNote.textContent = voiceSummary;
+          userMessage.append(cueNote);
+        }
+        if (submittedMetrics) {
+          voiceSamples.push({ transcript: prompt, metrics: data.voice_metrics || voiceMetrics });
+          if (voiceSamples.length > 2) {
+            const expired = voiceSamples.shift();
+            if (expired.audioURL) URL.revokeObjectURL(expired.audioURL);
+          }
+          voiceSamples[voiceSamples.length - 1].audioURL = voiceMetrics ? latestRecordingUrl : pendingAudioUrl;
+          renderComparison();
+        }
+        const analysisNotice = document.createElement("p");
+        analysisNotice.className = "source";
+        analysisNotice.textContent = "Emotion, sarcasm and humour: not assessed (no validated models installed).";
+        answerMessage.append(analysisNotice);
+        loadDashboard();
+        if (!voiceMetrics && pendingAudioMetrics) {
+          pendingAudioMetrics = null;
+          pendingAudioFilename = "";
+          pendingAudioUrl = "";
+          uploadStatus.textContent = "Analysis saved. Audio remains local and was not stored.";
+        }
+        if (data.answer) {
+          const replayButton = document.createElement("button");
+          replayButton.className = "speak";
+          replayButton.type = "button";
+          replayButton.textContent = "🔊 Speak answer";
+          replayButton.addEventListener("click", () => speak(data.answer, answerLanguage));
+          answerMessage.append(replayButton);
+          speak(data.answer, answerLanguage);
+        }
+      } catch (error) {
+        addMessage("assistant", error.message);
+        setStatus(error.message, true);
+      } finally {
+        sendButton.disabled = false;
+      }
+    }
+
+    async function compareModels() {
+      const question = document.querySelector("#compare-question").value.trim();
+      const selectedProviders = [...document.querySelectorAll('input[name="compare-provider"]:checked')]
+        .map(input => input.value);
+      const consent = document.querySelector("#compare-consent").checked;
+      compareResults.replaceChildren();
+      if (!question || question.length > 200) {
+        compareStatus.textContent = "Enter a question between 1 and 200 characters.";
+        return;
+      }
+      if (!selectedProviders.length) {
+        compareStatus.textContent = "Select at least one enabled provider.";
+        return;
+      }
+      if (!consent) {
+        compareStatus.textContent = "Confirm consent before sending text to model providers.";
+        return;
+      }
+
+      compareButton.disabled = true;
+      compareStatus.textContent = "Running selected providers and collecting actual responses…";
+      try {
+        const response = await fetch("/api/compare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            language: document.querySelector("#compare-language").value,
+            providers: selectedProviders,
+            allow_external: true
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Model comparison failed.");
+        compareResults.replaceChildren();
+        for (const result of data.results) {
+          const card = document.createElement("article");
+          card.className = "model-card";
+          const heading = document.createElement("h3");
+          heading.textContent = `${result.name || result.provider} · ${result.model || "model unavailable"}`;
+          const detail = document.createElement("p");
+          const timing = Number.isFinite(result.latency_ms) ? ` · ${result.latency_ms} ms` : "";
+          detail.textContent = `${result.status}${timing}${result.error ? ` · ${result.error}` : ""}`;
+          card.append(heading, detail);
+          if (result.status === "success") {
+            const answer = document.createElement("p");
+            answer.textContent = result.response;
+            card.append(answer);
+          }
+          compareResults.append(card);
+        }
+        if (data.synthesis) {
+          const card = document.createElement("article");
+          card.className = "model-card";
+          const heading = document.createElement("h3");
+          heading.textContent = `Combined interpretation · ${data.synthesis.name} (${data.synthesis.model})`;
+          const detail = document.createElement("p");
+          detail.textContent = `${data.synthesis.status}${Number.isFinite(data.synthesis.latency_ms) ? ` · ${data.synthesis.latency_ms} ms` : ""}${data.synthesis.error ? ` · ${data.synthesis.error}` : ""}`;
+          card.append(heading, detail);
+          if (data.synthesis.status === "success") {
+            const answer = document.createElement("p");
+            answer.textContent = data.synthesis.response;
+            card.append(answer);
+          }
+          compareResults.append(card);
+        }
+        const sources = data.retrieved_sources?.length
+          ? ` Retrieved context: ${data.retrieved_sources.join("; ")}.`
+          : " No local cultural passages were retrieved.";
+        compareStatus.textContent = `Comparison completed. Emotion, sarcasm, humour, and translation quality are not scored.${sources}`;
+      } catch (error) {
+        compareStatus.textContent = error.message || "Model comparison failed.";
+      } finally {
+        compareButton.disabled = false;
+      }
+    }
+
+    function showPage(name) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.hidden = page.id !== `${name}-page`;
+      });
+      document.querySelectorAll("[data-page-target]").forEach(button => {
+        const selected = button.dataset.pageTarget === name;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-current", selected ? "page" : "false");
+      });
+      if (name === "history") loadHistory();
+      if (name === "dashboard") loadDashboard();
+      if (name === "models") loadModels();
+    }
+
+    function renderHistoryRecord(record, compact = false) {
+      const item = document.createElement("article");
+      item.className = "history-item";
+      const details = document.createElement("div");
+      const transcript = document.createElement("strong");
+      transcript.textContent = record.transcript;
+      const answer = document.createElement("p");
+      answer.textContent = record.answer;
+      const meta = document.createElement("div");
+      meta.className = "history-meta";
+      const time = new Date(record.created_at);
+      meta.textContent = `${time.toLocaleString()} · ${languageNames[record.language] || record.language}${record.category ? ` · ${record.category}` : ""}${record.audio_filename ? ` · ${record.audio_filename}` : record.voice_metrics ? " · live recording" : ""}`;
+      details.append(transcript, answer, meta);
+      item.append(details);
+      if (!compact) {
+        const remove = document.createElement("button");
+        remove.className = "secondary";
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.setAttribute("aria-label", `Delete analysis: ${record.transcript}`);
+        remove.addEventListener("click", () => deleteAnalysis(record.id));
+        item.append(remove);
+      }
+      return item;
+    }
+
+    async function loadDashboard() {
+      try {
+        const response = await fetch("/api/dashboard");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load dashboard.");
+        document.querySelector("#total-analyses").textContent = data.total_analyses;
+        document.querySelector("#frequent-topic").textContent = data.most_frequent_topic || "—";
+        dashboardRecent.replaceChildren();
+        if (!data.recent_analyses.length) {
+          const empty = document.createElement("p");
+          empty.className = "history-meta";
+          empty.textContent = "No saved analyses yet. Start a voice analysis to add one.";
+          dashboardRecent.append(empty);
+        } else {
+          data.recent_analyses.forEach(record => dashboardRecent.append(renderHistoryRecord(record, true)));
+        }
+      } catch (error) {
+        dashboardRecent.textContent = error.message;
+      }
+    }
+
+    async function loadHistory() {
+      historyList.replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "history-meta";
+      loading.textContent = "Loading history…";
+      historyList.append(loading);
+      try {
+        const response = await fetch("/api/history");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load analysis history.");
+        historyList.replaceChildren();
+        if (!data.analyses.length) {
+          const empty = document.createElement("p");
+          empty.className = "history-meta";
+          empty.textContent = "No analyses saved yet. Your history stays on this computer.";
+          historyList.append(empty);
+          return;
+        }
+        data.analyses.forEach(record => historyList.append(renderHistoryRecord(record)));
+      } catch (error) {
+        historyList.textContent = error.message;
+      }
+    }
+
+    async function loadModels() {
+      try {
+        const response = await fetch("/api/models");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load model configuration.");
+        renderModelStatus(data);
+        const compareLanguage = document.querySelector("#compare-language");
+        if (!compareLanguage.options.length) {
+          for (const option of languageSelect.options) {
+            compareLanguage.add(new Option(option.textContent, option.value));
+          }
+        }
+      } catch (error) {
+        document.querySelector("#provider-list").textContent = error.message;
+      }
+    }
+
+    async function deleteAnalysis(id) {
+      try {
+        const response = await fetch("/api/history", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not delete the analysis.");
+        await Promise.all([loadHistory(), loadDashboard()]);
+      } catch (error) {
+        window.alert(error.message);
+      }
+    }
+
+    document.querySelectorAll("[data-page-target]").forEach(button => {
+      button.addEventListener("click", () => showPage(button.dataset.pageTarget));
+    });
+    document.querySelectorAll("[data-open-analysis]").forEach(button => {
+      button.addEventListener("click", () => {
+        showPage("analysis");
+        questionInput.focus();
+      });
+    });
+    compareButton.addEventListener("click", compareModels);
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      ask(questionInput.value);
+    });
+
+    document.querySelectorAll("[data-question]").forEach(button => {
+      button.addEventListener("click", () => ask(button.dataset.question));
+    });
+
+    function setMicListening(isListening) {
+      listening = isListening;
+      micButton.classList.toggle("listening", isListening);
+      micButton.setAttribute("aria-label", isListening ? "Stop voice input" : "Start voice input");
+      micButton.querySelector("span").textContent = isListening ? "Stop" : "Speak";
+    }
+
+    async function transcribeLiveRecording() {
+      setMicListening(false);
+      const capture = await stopToneMonitor("", true);
+      localWhisperRecording = false;
+      if (!capture?.recording) {
+        setStatus("No microphone audio was captured. Check microphone permission and try again.", true);
+        return;
+      }
+      if (capture.recording.size > 20 * 1024 * 1024) {
+        setStatus("That recording is over 20 MB. Please record a shorter question and try again.", true);
+        return;
+      }
+      const extension = capture.mimeType.toLowerCase().includes("mp4") ? ".mp4" : ".webm";
+      setStatus("Transcribing your recording locally. Please wait…");
+      try {
+        const data = await requestWhisperTranscription(capture.recording, extension, languageSelect.value);
+        questionInput.value = data.transcript;
+        const detectedLocale = Object.entries({
+          en: "en-IN", hi: "hi-IN", ta: "ta-IN", te: "te-IN", kn: "kn-IN", bn: "bn-IN"
+        }).find(([code]) => code === data.language)?.[1];
+        if (detectedLocale) languageSelect.value = detectedLocale;
+        setStatus(`Transcribed locally with Whisper (${data.language}). Sending your question…`);
+        await ask(data.transcript, capture.metrics);
+      } catch (error) {
+        setStatus(error.message || "Local Whisper transcription failed.", true);
+      }
+    }
+
+    function stopRecognition() {
+      if (!recognition || !listening) return;
+      listening = false;
+      micButton.classList.remove("listening");
+      micButton.setAttribute("aria-label", "Start voice input");
+      micButton.querySelector("span").textContent = "Speak";
+      recognition.stop();
+    }
+
+    micButton.addEventListener("click", async () => {
+      if (listening) {
+        if (localWhisperRecording) {
+          await transcribeLiveRecording();
+        } else {
+          stopRecognition();
+          setStatus("Voice input stopped.");
+        }
+        return;
+      }
+      if (!SpeechRecognition && !localWhisperAvailable) {
+        setStatus("Speech recognition is not supported here. Try a current version of Chrome or Edge, or type your question.", true);
+        return;
+      }
+      localWhisperRecording = !SpeechRecognition;
+      recognition = SpeechRecognition ? new SpeechRecognition() : null;
+      if (recognition) {
+        recognition.lang = languageSelect.value;
+        recognition.interimResults = true;
+        recognition.continuous = false;
+      }
+      if (recognition) {
+      recognition.onstart = () => {
+        listening = true;
+        captureStartedAt = performance.now();
+        micButton.classList.add("listening");
+        micButton.setAttribute("aria-label", "Stop voice input");
+        micButton.querySelector("span").textContent = "Stop";
+        setStatus(`Listening in ${languageNames[languageSelect.value]}… speak now.`);
+      };
+      recognition.onresult = async event => {
+        let interim = "";
+        let finalText = "";
+        for (let index = event.resultIndex; index < event.results.length; index += 1) {
+          const transcript = event.results[index][0].transcript;
+          if (event.results[index].isFinal) finalText += transcript;
+          else interim += transcript;
+        }
+        if (finalText) {
+          const transcript = finalText.trim();
+          questionInput.value = transcript;
+          const detectedLanguage = detectScriptLanguage(transcript);
+          if (detectedLanguage) {
+            languageSelect.value = detectedLanguage;
+            setStatus(`${languageNames[detectedLanguage]} script detected in the transcript.`);
+          }
+          const voiceCues = await stopToneMonitor(transcript);
+          stopRecognition();
+          setStatus(`Speech transcribed${detectedLanguage ? ` · ${languageNames[detectedLanguage]} script` : ""}. Sending your question…`);
+          ask(transcript, voiceCues);
+        } else if (interim) {
+          questionInput.value = interim;
+          setStatus(`Hearing: ${interim}`);
+        }
+      };
+      recognition.onerror = event => {
+        if (event.error === "network" && localWhisperAvailable && mediaRecorder?.state === "recording") {
+          localWhisperRecording = true;
+          setMicListening(true);
+          setStatus("Browser speech recognition is offline. Recording locally instead—tap Stop when you finish speaking.");
+          return;
+        }
+        listening = false;
+        stopToneMonitor();
+        micButton.classList.remove("listening");
+        micButton.setAttribute("aria-label", "Start voice input");
+        micButton.querySelector("span").textContent = "Speak";
+        const messages = {
+          "not-allowed": "Microphone permission was denied. Allow microphone access in your browser, or type your question.",
+          "no-speech": "No speech was detected. Tap Speak and try again.",
+          "network": localWhisperAvailable
+            ? "The browser speech service needs internet. For offline transcription, choose an audio file and use “Transcribe with local Whisper”; or type your question."
+            : "The browser speech service needs internet. For offline transcription, enable local Whisper in the Model lab and transcribe an audio file; or type your question."
+        };
+        setStatus(messages[event.error] || `Speech recognition error: ${event.error}. You can type your question instead.`, true);
+      };
+      recognition.onend = () => {
+        if (localWhisperRecording) return;
+        listening = false;
+        micButton.classList.remove("listening");
+        micButton.setAttribute("aria-label", "Start voice input");
+        micButton.querySelector("span").textContent = "Speak";
+      };
+      }
+      try {
+        await startToneMonitor();
+      } catch (error) {
+        await stopToneMonitor();
+        setStatus(`${error.message} Speech recognition will continue without voice cues.`);
+      }
+      if (localWhisperRecording) {
+        if (!mediaRecorder) {
+          localWhisperRecording = false;
+          await stopToneMonitor();
+          setStatus("This browser cannot record audio for offline transcription.", true);
+          return;
+        }
+        setMicListening(true);
+        setStatus(`Recording locally in ${languageNames[languageSelect.value]}… tap Stop when finished.`);
+        return;
+      }
+      try {
+        recognition.start();
+      } catch (error) {
+        await stopToneMonitor();
+        setStatus(`Could not start microphone: ${error.message}`, true);
+      }
+    });
+
+    async function initialize() {
+      try {
+        const response = await fetch("/api/health");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Assistant unavailable");
+        status.textContent = `Assistant ready · ${data.dataset_entries} cultural entries`;
+        status.classList.add("ready");
+        document.querySelector("#emotion-status").textContent = data.emotion_model
+          ? "Emotion model configured"
+          : "Emotion model unavailable";
+      } catch (error) {
+        status.textContent = "Assistant backend unavailable";
+        setStatus(`${error.message}. Start the server with python src\\web_app.py.`, true);
+      }
+      if (!SpeechRecognition) {
+        setStatus("Voice recognition is not supported by this browser. You can still type questions and hear answers.");
+      }
+      if (!("speechSynthesis" in window)) {
+        setStatus("Text-to-speech is not supported by this browser. Answers will appear as text.");
+      }
+      await Promise.all([loadDashboard(), loadModels()]);
+    }
+
+    initialize();
+  </script>
+</body>
+</html>

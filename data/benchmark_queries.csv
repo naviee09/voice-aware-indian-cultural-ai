@@ -1,0 +1,321 @@
+query,intent,split
+tell me about Diwali,festivals,train
+what is Pongal,festivals,train
+explain Ugadi celebration,festivals,train
+how do families celebrate Diwali,festivals,train
+what are the customs around Pongal,festivals,train
+why is Ugadi important,festivals,train
+what happens during Diwali,festivals,train
+give a short cultural note on Pongal,festivals,train
+tell me about Ugadi,festivals,train
+what is Diwali,festivals,train
+explain Pongal celebration,festivals,train
+how do families celebrate Ugadi,festivals,train
+what are the customs around Diwali,festivals,train
+why is Pongal important,festivals,train
+what happens during Ugadi,festivals,train
+give a short cultural note on Diwali,festivals,train
+tell me about Pongal,festivals,train
+what is Ugadi,festivals,train
+explain Diwali celebration,festivals,train
+how do families celebrate Pongal,festivals,train
+what are the customs around Ugadi,festivals,train
+why is Diwali important,festivals,train
+what happens during Pongal,festivals,train
+give a short cultural note on Ugadi,festivals,train
+tell me about Diwali,festivals,train
+what is Pongal,festivals,train
+explain Ugadi celebration,festivals,train
+how do families celebrate Diwali,festivals,train
+what are the customs around Pongal,festivals,train
+why is Ugadi important,festivals,train
+please what happens during Diwali,festivals,test
+give a short cultural note on Pongal,festivals,test
+tell me about Ugadi in India,festivals,test
+please what is Diwali,festivals,test
+explain Pongal celebration,festivals,test
+how do families celebrate Ugadi,festivals,test
+please what are the customs around Diwali in India,festivals,test
+why is Pongal important,festivals,test
+what happens during Ugadi,festivals,test
+please give a short cultural note on Diwali,festivals,test
+what is Biryani,food,train
+tell me about Idli and sambar food,food,train
+how is Dhokla traditionally served,food,train
+is Biryani a regional dish,food,train
+what makes Idli and sambar special,food,train
+where is Dhokla popular,food,train
+describe the tradition behind Biryani,food,train
+how do people eat Idli and sambar,food,train
+what is Dhokla,food,train
+tell me about Biryani food,food,train
+how is Idli and sambar traditionally served,food,train
+is Dhokla a regional dish,food,train
+what makes Biryani special,food,train
+where is Idli and sambar popular,food,train
+describe the tradition behind Dhokla,food,train
+how do people eat Biryani,food,train
+what is Idli and sambar,food,train
+tell me about Dhokla food,food,train
+how is Biryani traditionally served,food,train
+is Idli and sambar a regional dish,food,train
+what makes Dhokla special,food,train
+where is Biryani popular,food,train
+describe the tradition behind Idli and sambar,food,train
+how do people eat Dhokla,food,train
+what is Biryani,food,train
+tell me about Idli and sambar food,food,train
+how is Dhokla traditionally served,food,train
+is Biryani a regional dish,food,train
+what makes Idli and sambar special,food,train
+where is Dhokla popular,food,train
+please describe the tradition behind Biryani,food,test
+how do people eat Idli and sambar,food,test
+what is Dhokla in India,food,test
+please tell me about Biryani food,food,test
+how is Idli and sambar traditionally served,food,test
+is Dhokla a regional dish,food,test
+please what makes Biryani special in India,food,test
+where is Idli and sambar popular,food,test
+describe the tradition behind Dhokla,food,test
+please how do people eat Biryani,food,test
+what is Saree,dress,train
+how is Kurta worn,dress,train
+tell me about Mekhela Chador,dress,train
+when do people wear Saree,dress,train
+is Kurta traditional clothing,dress,train
+where is Mekhela Chador common,dress,train
+describe Saree attire,dress,train
+what occasion uses Kurta,dress,train
+what is Mekhela Chador,dress,train
+how is Saree worn,dress,train
+tell me about Kurta,dress,train
+when do people wear Mekhela Chador,dress,train
+is Saree traditional clothing,dress,train
+where is Kurta common,dress,train
+describe Mekhela Chador attire,dress,train
+what occasion uses Saree,dress,train
+what is Kurta,dress,train
+how is Mekhela Chador worn,dress,train
+tell me about Saree,dress,train
+when do people wear Kurta,dress,train
+is Mekhela Chador traditional clothing,dress,train
+where is Saree common,dress,train
+describe Kurta attire,dress,train
+what occasion uses Mekhela Chador,dress,train
+what is Saree,dress,train
+how is Kurta worn,dress,train
+tell me about Mekhela Chador,dress,train
+when do people wear Saree,dress,train
+is Kurta traditional clothing,dress,train
+where is Mekhela Chador common,dress,train
+please describe Saree attire,dress,test
+what occasion uses Kurta,dress,test
+what is Mekhela Chador in India,dress,test
+please how is Saree worn,dress,test
+tell me about Kurta,dress,test
+when do people wear Mekhela Chador,dress,test
+please is Saree traditional clothing in India,dress,test
+where is Kurta common,dress,test
+describe Mekhela Chador attire,dress,test
+please what occasion uses Saree,dress,test
+what is Carnatic music music,music,train
+tell me about Hindustani music,music,train
+what are the main features of Carnatic music,music,train
+where is Hindustani music practiced,music,train
+explain Carnatic music tradition,music,train
+what is important in Hindustani music,music,train
+how is Carnatic music performed,music,train
+describe Hindustani music style,music,train
+what is Carnatic music music,music,train
+tell me about Hindustani music,music,train
+what are the main features of Carnatic music,music,train
+where is Hindustani music practiced,music,train
+explain Carnatic music tradition,music,train
+what is important in Hindustani music,music,train
+how is Carnatic music performed,music,train
+describe Hindustani music style,music,train
+what is Carnatic music music,music,train
+tell me about Hindustani music,music,train
+what are the main features of Carnatic music,music,train
+where is Hindustani music practiced,music,train
+explain Carnatic music tradition,music,train
+what is important in Hindustani music,music,train
+how is Carnatic music performed,music,train
+describe Hindustani music style,music,train
+what is Carnatic music music,music,train
+tell me about Hindustani music,music,train
+what are the main features of Carnatic music,music,train
+where is Hindustani music practiced,music,train
+explain Carnatic music tradition,music,train
+what is important in Hindustani music,music,train
+please how is Carnatic music performed,music,test
+describe Hindustani music style,music,test
+what is Carnatic music music in India,music,test
+please tell me about Hindustani music,music,test
+what are the main features of Carnatic music,music,test
+where is Hindustani music practiced,music,test
+please explain Carnatic music tradition in India,music,test
+what is important in Hindustani music,music,test
+how is Carnatic music performed,music,test
+please describe Hindustani music style,music,test
+what is Kuchipudi,dance,train
+tell me about Bharatanatyam dance,dance,train
+where is Kuchipudi performed,dance,train
+what are the features of Bharatanatyam,dance,train
+explain Kuchipudi tradition,dance,train
+what makes Bharatanatyam distinctive,dance,train
+how is Kuchipudi performed,dance,train
+describe Bharatanatyam style,dance,train
+what is Kuchipudi,dance,train
+tell me about Bharatanatyam dance,dance,train
+where is Kuchipudi performed,dance,train
+what are the features of Bharatanatyam,dance,train
+explain Kuchipudi tradition,dance,train
+what makes Bharatanatyam distinctive,dance,train
+how is Kuchipudi performed,dance,train
+describe Bharatanatyam style,dance,train
+what is Kuchipudi,dance,train
+tell me about Bharatanatyam dance,dance,train
+where is Kuchipudi performed,dance,train
+what are the features of Bharatanatyam,dance,train
+explain Kuchipudi tradition,dance,train
+what makes Bharatanatyam distinctive,dance,train
+how is Kuchipudi performed,dance,train
+describe Bharatanatyam style,dance,train
+what is Kuchipudi,dance,train
+tell me about Bharatanatyam dance,dance,train
+where is Kuchipudi performed,dance,train
+what are the features of Bharatanatyam,dance,train
+explain Kuchipudi tradition,dance,train
+what makes Bharatanatyam distinctive,dance,train
+please how is Kuchipudi performed,dance,test
+describe Bharatanatyam style,dance,test
+what is Kuchipudi in India,dance,test
+please tell me about Bharatanatyam dance,dance,test
+where is Kuchipudi performed,dance,test
+which are the features of Bharatanatyam,dance,test
+please explain Kuchipudi tradition in India,dance,test
+what makes Bharatanatyam distinctive,dance,test
+how is Kuchipudi performed,dance,test
+please describe Bharatanatyam style,dance,test
+how should I greet people respectfully,etiquette,train
+what is the meaning of namaste,etiquette,train
+what is proper temple etiquette,etiquette,train
+how should I behave in a temple,etiquette,train
+tell me about respectful greetings,etiquette,train
+what should I avoid in a temple,etiquette,train
+how do I show respect in India,etiquette,train
+what is a polite greeting,etiquette,train
+how should I greet people respectfully,etiquette,train
+what is the meaning of namaste,etiquette,train
+what is proper temple etiquette,etiquette,train
+how should I behave in a temple,etiquette,train
+tell me about respectful greetings,etiquette,train
+what should I avoid in a temple,etiquette,train
+how do I show respect in India,etiquette,train
+what is a polite greeting,etiquette,train
+how should I greet people respectfully,etiquette,train
+what is the meaning of namaste,etiquette,train
+what is proper temple etiquette,etiquette,train
+how should I behave in a temple,etiquette,train
+tell me about respectful greetings,etiquette,train
+what should I avoid in a temple,etiquette,train
+how do I show respect in India,etiquette,train
+what is a polite greeting,etiquette,train
+how should I greet people respectfully,etiquette,train
+what is the meaning of namaste,etiquette,train
+what is proper temple etiquette,etiquette,train
+how should I behave in a temple,etiquette,train
+tell me about respectful greetings,etiquette,train
+what should I avoid in a temple,etiquette,train
+please how do I show respect in India,etiquette,test
+what is a polite greeting,etiquette,test
+how should I greet people respectfully in India,etiquette,test
+please what is the meaning of namaste,etiquette,test
+what is proper temple etiquette,etiquette,test
+how should I behave in a temple,etiquette,test
+please tell me about respectful greetings in India,etiquette,test
+what should I avoid in a temple,etiquette,test
+how do I show respect in India,etiquette,test
+please what is a polite greeting,etiquette,test
+what is Hampi,heritage,train
+tell me about Konark Sun Temple heritage,heritage,train
+where is Hampi,heritage,train
+why is Konark Sun Temple important,heritage,train
+explain Hampi history,heritage,train
+what makes Konark Sun Temple culturally important,heritage,train
+describe Hampi as a heritage site,heritage,train
+why do tourists visit Konark Sun Temple,heritage,train
+what is Hampi,heritage,train
+tell me about Konark Sun Temple heritage,heritage,train
+where is Hampi,heritage,train
+why is Konark Sun Temple important,heritage,train
+explain Hampi history,heritage,train
+what makes Konark Sun Temple culturally important,heritage,train
+describe Hampi as a heritage site,heritage,train
+why do tourists visit Konark Sun Temple,heritage,train
+what is Hampi,heritage,train
+tell me about Konark Sun Temple heritage,heritage,train
+where is Hampi,heritage,train
+why is Konark Sun Temple important,heritage,train
+explain Hampi history,heritage,train
+what makes Konark Sun Temple culturally important,heritage,train
+describe Hampi as a heritage site,heritage,train
+why do tourists visit Konark Sun Temple,heritage,train
+what is Hampi,heritage,train
+tell me about Konark Sun Temple heritage,heritage,train
+where is Hampi,heritage,train
+why is Konark Sun Temple important,heritage,train
+explain Hampi history,heritage,train
+what makes Konark Sun Temple culturally important,heritage,train
+please describe Hampi as a heritage site,heritage,test
+why do tourists visit Konark Sun Temple,heritage,test
+what is Hampi in India,heritage,test
+please tell me about Konark Sun Temple heritage,heritage,test
+where is Hampi,heritage,test
+why is Konark Sun Temple important,heritage,test
+please explain Hampi history in India,heritage,test
+what makes Konark Sun Temple culturally important,heritage,test
+describe Hampi as a heritage site,heritage,test
+please why do tourists visit Konark Sun Temple,heritage,test
+how do I greet someone in Telugu,greetings,train
+what does namaskaram mean,greetings,train
+how do I greet someone in Tamil,greetings,train
+what does vanakkam mean,greetings,train
+give me an Indian greeting,greetings,train
+what is a respectful Indian greeting,greetings,train
+how can I greet a Telugu speaker,greetings,train
+how can I greet a Tamil speaker,greetings,train
+how do I greet someone in Telugu,greetings,train
+what does namaskaram mean,greetings,train
+how do I greet someone in Tamil,greetings,train
+what does vanakkam mean,greetings,train
+give me an Indian greeting,greetings,train
+what is a respectful Indian greeting,greetings,train
+how can I greet a Telugu speaker,greetings,train
+how can I greet a Tamil speaker,greetings,train
+how do I greet someone in Telugu,greetings,train
+what does namaskaram mean,greetings,train
+how do I greet someone in Tamil,greetings,train
+what does vanakkam mean,greetings,train
+give me an Indian greeting,greetings,train
+what is a respectful Indian greeting,greetings,train
+how can I greet a Telugu speaker,greetings,train
+how can I greet a Tamil speaker,greetings,train
+how do I greet someone in Telugu,greetings,train
+what does namaskaram mean,greetings,train
+how do I greet someone in Tamil,greetings,train
+what does vanakkam mean,greetings,train
+give me an Indian greeting,greetings,train
+what is a respectful Indian greeting,greetings,train
+please how can I greet a Telugu speaker,greetings,test
+how can I greet a Tamil speaker,greetings,test
+how do I greet someone in Telugu in India,greetings,test
+please what does namaskaram mean,greetings,test
+how do I greet someone in Tamil,greetings,test
+which does vanakkam mean,greetings,test
+please give me an Indian greeting in India,greetings,test
+what is a respectful Indian greeting,greetings,test
+how can I greet a Telugu speaker,greetings,test
+please how can I greet a Tamil speaker,greetings,test

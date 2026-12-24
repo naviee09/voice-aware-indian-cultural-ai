@@ -1,0 +1,47 @@
+[
+  {
+    "id": "te_expression_baagundi",
+    "language": "te",
+    "expression": "బాగుంది (bāgundi)",
+    "literal_meaning": "It is good / nice.",
+    "contextual_meaning": "A common positive evaluation. The same words can sound sincere, restrained, or sarcastic depending on prosody and conversational context; text alone is insufficient to decide.",
+    "usage_note": "Interpret the phrase using surrounding conversation and speaker intent. Do not infer sarcasm from the phrase alone.",
+    "source": "Curated Telugu expression note"
+  },
+  {
+    "id": "te_expression_ayyo",
+    "language": "te",
+    "expression": "అయ్యో (ayyō)",
+    "literal_meaning": "An interjection similar to 'oh no', 'oh dear', or 'alas'.",
+    "contextual_meaning": "May express concern, surprise, sympathy, disappointment, or mild exasperation depending on the situation and delivery.",
+    "usage_note": "Ask for context if the intended feeling matters; the interjection alone does not identify a specific emotion.",
+    "source": "Curated Telugu expression note"
+  },
+  {
+    "id": "te_expression_chuddam",
+    "language": "te",
+    "expression": "చూద్దాం (cūddām)",
+    "literal_meaning": "Let's see.",
+    "contextual_meaning": "Can be a literal suggestion to look or consider something, or a tentative response. It does not by itself prove agreement or refusal.",
+    "usage_note": "Meaning depends on the conversation and relationship; avoid treating it as a definite yes or no without more context.",
+    "source": "Curated Telugu expression note"
+  },
+  {
+    "id": "te_expression_namaskaram",
+    "language": "te",
+    "expression": "నమస్కారం (namaskāram)",
+    "literal_meaning": "A respectful greeting.",
+    "contextual_meaning": "Used as a polite greeting or salutation in Telugu-speaking contexts. Exact formality varies by relationship and setting.",
+    "usage_note": "A respectful reply is generally suitable; local practice and personal preference may differ.",
+    "source": "Curated Telugu expression note"
+  },
+  {
+    "id": "in_expression_namaste",
+    "language": "hi",
+    "expression": "नमस्ते (namaste)",
+    "literal_meaning": "A respectful greeting.",
+    "contextual_meaning": "Used in many Indian contexts as a greeting or salutation; the social meaning and preferred greeting vary by region, community, and setting.",
+    "usage_note": "Follow the other person's lead and the norms of the specific setting.",
+    "source": "Curated Indian greeting note"
+  }
+]

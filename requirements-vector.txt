@@ -1,0 +1,3 @@
+# Optional multilingual embedding-based RAG; install only when vector retrieval is needed.
+sentence-transformers>=2.7
+faiss-cpu>=1.8
